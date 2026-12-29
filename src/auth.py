@@ -20,15 +20,11 @@ from .consts import AUTH_METHOD_CLIENT_CREDENTIALS
 MICROSOFT_LOGIN_BASE_URL = "https://login.microsoftonline.com"
 MICROSOFT_GRAPH_SCOPE = "files.readwrite.all"
 MICROSOFT_GRAPH_APPLICATION_SCOPE = "https://graph.microsoft.com/.default"
-CLIENT_CREDENTIALS_TENANT_ERROR = (
-    "Tenant ID is required for Client Credentials authentication"
-)
+CLIENT_CREDENTIALS_TENANT_ERROR = "Tenant ID is required for Client Credentials authentication"
 
 
 def is_client_credentials_auth(asset: Asset) -> bool:
-    return (asset.auth_method or "").strip().lower() == (
-        AUTH_METHOD_CLIENT_CREDENTIALS.lower()
-    )
+    return (asset.auth_method or "").strip().lower() == (AUTH_METHOD_CLIENT_CREDENTIALS.lower())
 
 
 def get_auth_code_flow(

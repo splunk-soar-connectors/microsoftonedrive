@@ -39,9 +39,7 @@ def oauth_callback(request: WebhookRequest) -> WebhookResponse:
         redirect_uri=request.asset.auth_state[REDIRECT_URI_STATE_KEY],
     )
 
-    query = {
-        name: values[0] if values else "" for name, values in request.query.items()
-    }
+    query = {name: values[0] if values else "" for name, values in request.query.items()}
     if "error" in query:
         message = f"Error: {query['error']}"
         if query.get("error_description"):

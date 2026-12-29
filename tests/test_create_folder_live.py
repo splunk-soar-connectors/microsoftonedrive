@@ -71,9 +71,7 @@ def assert_created_folder_exists(
     folder_name: str,
 ) -> dict[str, Any]:
     target_user_id = live_asset_config["target_user_id"]
-    graph_response = microsoft_graph_client.get(
-        f"/users/{target_user_id}/drive/items/{folder_id}"
-    )
+    graph_response = microsoft_graph_client.get(f"/users/{target_user_id}/drive/items/{folder_id}")
     graph_response.raise_for_status()
     graph_folder = graph_response.json()
 
@@ -105,9 +103,7 @@ def test_create_folder_live_creates_folder_in_target_user_root(
             },
         )
         assert result.get_status() is True, result.get_message()
-        assert result.get_message() == (
-            f"The folder: {folder_name} is created successfully"
-        )
+        assert result.get_message() == (f"The folder: {folder_name} is created successfully")
 
         created_folder = result.get_data()[0]
         created_folder_id = created_folder["id"]
@@ -127,9 +123,7 @@ def test_create_folder_live_creates_folder_in_target_user_root(
             == (created_folder["parentReference"]["driveId"])
         )
     finally:
-        delete_folder_if_created(
-            microsoft_graph_client, live_asset_config, created_folder_id
-        )
+        delete_folder_if_created(microsoft_graph_client, live_asset_config, created_folder_id)
 
 
 @pytest.mark.parametrize("folder_name", [UNICODE_FOLDER_NAME, SPECIAL_FOLDER_NAME])
@@ -166,9 +160,7 @@ def test_create_folder_live_creates_supported_special_folder_names(
             folder_name,
         )
     finally:
-        delete_folder_if_created(
-            microsoft_graph_client, live_asset_config, created_folder_id
-        )
+        delete_folder_if_created(microsoft_graph_client, live_asset_config, created_folder_id)
 
 
 def test_create_folder_live_creates_child_folder_by_parent_path(
@@ -223,9 +215,7 @@ def test_create_folder_live_creates_child_folder_by_parent_path(
         )
         assert graph_child["parentReference"]["id"] == parent_folder_id
     finally:
-        delete_folder_if_created(
-            microsoft_graph_client, live_asset_config, parent_folder_id
-        )
+        delete_folder_if_created(microsoft_graph_client, live_asset_config, parent_folder_id)
 
 
 @pytest.mark.parametrize(
@@ -296,15 +286,11 @@ def test_create_folder_live_fails_for_invalid_inputs(
     live_asset_config: dict[str, str],
     parameters: dict[str, Any],
 ) -> None:
-    result = run_create_folder_action(
-        connector_app, build_soar_action_input, parameters
-    )
+    result = run_create_folder_action(connector_app, build_soar_action_input, parameters)
 
     created_folder_id = None
     if result.get_data():
         created_folder_id = result.get_data()[0].get("id")
-    delete_folder_if_created(
-        microsoft_graph_client, live_asset_config, created_folder_id
-    )
+    delete_folder_if_created(microsoft_graph_client, live_asset_config, created_folder_id)
 
     assert result.get_status() is False

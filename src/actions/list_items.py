@@ -26,9 +26,7 @@ from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
 
-AUTHORIZATION_REQUIRED_MESSAGE = (
-    "Token not available. Please run Test Connectivity first."
-)
+AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 GRAPH_VALUE_FIELD = "value"
 GRAPH_NEXT_LINK_FIELD = "@odata.nextLink"
 ITEM_ID_FIELD = "id"
@@ -41,16 +39,12 @@ ROOT_PATH_SPLIT = "root:/"
 LIST_ITEMS_DEFAULT_ENDPOINT = "/me/drive/root/children"
 LIST_ITEMS_DRIVE_ID_ENDPOINT = "/me/drives/{drive_id}/root/children"
 LIST_ITEMS_DRIVE_FOLDER_ID_ENDPOINT = "/me/drives/{drive_id}/items/{folder_id}/children"
-LIST_ITEMS_DRIVE_FOLDER_PATH_ENDPOINT = (
-    "/me/drives/{drive_id}/root:/{folder_path}:/children"
-)
+LIST_ITEMS_DRIVE_FOLDER_PATH_ENDPOINT = "/me/drives/{drive_id}/root:/{folder_path}:/children"
 LIST_ITEMS_FOLDER_ID_ENDPOINT = "/me/drive/items/{folder_id}/children"
 LIST_ITEMS_FOLDER_PATH_ENDPOINT = "/me/drive/root:/{folder_path}:/children"
 LIST_ITEMS_APPLICATION_DEFAULT_ENDPOINT = "/users/{target_user_id}/drive/root/children"
 LIST_ITEMS_APPLICATION_DRIVE_ID_ENDPOINT = "/drives/{drive_id}/root/children"
-LIST_ITEMS_APPLICATION_DRIVE_FOLDER_ID_ENDPOINT = (
-    "/drives/{drive_id}/items/{folder_id}/children"
-)
+LIST_ITEMS_APPLICATION_DRIVE_FOLDER_ID_ENDPOINT = "/drives/{drive_id}/items/{folder_id}/children"
 LIST_ITEMS_APPLICATION_DRIVE_FOLDER_PATH_ENDPOINT = (
     "/drives/{drive_id}/root:/{folder_path}:/children"
 )
@@ -83,9 +77,7 @@ class ApplicationOutput(ActionOutput):
 
 
 class UserOutput(ActionOutput):
-    displayName: str = OutputField(
-        cef_types=["user name"], example_values=["Test User"]
-    )
+    displayName: str = OutputField(cef_types=["user name"], example_values=["Test User"])
     email: str = OutputField(cef_types=["email"], example_values=["test@test.xyz.com"])
     id: str = OutputField(example_values=["17be00d0-35ed-4881-ab62-d2eb73c2ebe3"])
 
@@ -168,15 +160,11 @@ class ListItemsOutput(PermissiveActionOutput):
             "https://test-my.abc.com/test/test_xyz_com/_layouts/00/download.aspx?UniqueId=test&ApiVersion=2.0"
         ],
     )
-    cTag: str = OutputField(
-        example_values=['"c:{2test123-1234-1234-1234-test123test1},0"']
-    )
+    cTag: str = OutputField(example_values=['"c:{2test123-1234-1234-1234-test123test1},0"'])
     createdBy: CreatedbyOutput | None
     createdDateTime: str = OutputField(example_values=["2018-09-01T09:21:24Z"])
     currentUserRole: CurrentuserroleOutput | None
-    eTag: str = OutputField(
-        example_values=['"{2test123-1234-1234-1234-test123test1},1"']
-    )
+    eTag: str = OutputField(example_values=['"{2test123-1234-1234-1234-test123test1},1"'])
     file: FileOutput | None
     fileSystemInfo: FilesysteminfoOutput | None
     folder: FolderOutput | None
@@ -193,9 +181,7 @@ class ListItemsOutput(PermissiveActionOutput):
     size: float = OutputField(cef_types=["file size"], example_values=[359666])
     webUrl: str = OutputField(
         cef_types=["url"],
-        example_values=[
-            "https://test-my.test.com/personal/test_abc_com/Documents/Test"
-        ],
+        example_values=["https://test-my.test.com/personal/test_abc_com/Documents/Test"],
     )
 
 
@@ -228,9 +214,7 @@ def _get_delegated_list_items_endpoint(params: ListItemsParams) -> str:
     return LIST_ITEMS_DEFAULT_ENDPOINT
 
 
-def _get_client_credentials_list_items_endpoint(
-    params: ListItemsParams, asset: Asset
-) -> str:
+def _get_client_credentials_list_items_endpoint(params: ListItemsParams, asset: Asset) -> str:
     drive_id: str = params.drive_id or ""
     folder_id: str = params.folder_id or ""
     folder_path: str = (params.folder_path or "").strip("/\\")
@@ -331,9 +315,7 @@ def _normalize_parent_reference(item: dict[str, Any]) -> None:
 
     path_elements = full_path.split(ROOT_PATH_SPLIT)
     if len(path_elements) > 1:
-        parent_reference[PARENT_DRIVE_PATH_FIELD] = (
-            f"{path_elements[0]}{ROOT_PATH_SPLIT}"
-        )
+        parent_reference[PARENT_DRIVE_PATH_FIELD] = f"{path_elements[0]}{ROOT_PATH_SPLIT}"
         parent_reference[PARENT_FOLDER_PATH_FIELD] = path_elements[1].strip("/\\")
     else:
         parent_reference[PARENT_DRIVE_PATH_FIELD] = path_elements[0]
@@ -341,9 +323,7 @@ def _normalize_parent_reference(item: dict[str, Any]) -> None:
     parent_reference.pop(PARENT_PATH_FIELD, None)
 
 
-def list_items(
-    params: ListItemsParams, soar: SOARClient, asset: Asset
-) -> list[ListItemsOutput]:
+def list_items(params: ListItemsParams, soar: SOARClient, asset: Asset) -> list[ListItemsOutput]:
     logging.info("In action handler for: list_items")
     endpoint = _get_list_items_endpoint(params, asset)
     logging.info(f"Using Microsoft Graph list items endpoint: {endpoint}")
@@ -355,9 +335,7 @@ def list_items(
 
             while pending_endpoints:
                 current_endpoint: str = pending_endpoints.pop()
-                children: list[dict[str, Any]] = _get_list_response(
-                    graph_client, current_endpoint
-                )
+                children: list[dict[str, Any]] = _get_list_response(graph_client, current_endpoint)
 
                 for child in children:
                     items.append(child)

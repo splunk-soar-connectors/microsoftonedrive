@@ -132,10 +132,7 @@ def assert_expected_items_returned(
     else:
         assert expected_ids <= actual_ids
 
-    assert any(
-        item.get("parentReference", {}).get("driveId") == expected_drive_id
-        for item in data
-    )
+    assert any(item.get("parentReference", {}).get("driveId") == expected_drive_id for item in data)
     assert list_items_test_folder["child_file_id"] in actual_ids
 
 
@@ -157,9 +154,7 @@ def test_list_items_live_lists_configured_folder(
     )
 
     assert result.get_status() is True, result.get_message()
-    assert result.get_summary()["total_items"] == len(
-        list_items_test_folder["expected_item_ids"]
-    )
+    assert result.get_summary()["total_items"] == len(list_items_test_folder["expected_item_ids"])
     assert_expected_items_returned(result, list_items_test_folder, exact=True)
 
 
@@ -214,9 +209,7 @@ def test_list_items_live_lists_items_by_supported_identifiers(
     )
 
     assert result.get_status() is True, result.get_message()
-    assert result.get_summary()["total_items"] >= len(
-        list_items_test_folder["expected_item_ids"]
-    )
+    assert result.get_summary()["total_items"] >= len(list_items_test_folder["expected_item_ids"])
     assert_expected_items_returned(
         result,
         list_items_test_folder,

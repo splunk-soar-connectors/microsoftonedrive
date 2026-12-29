@@ -29,9 +29,7 @@ from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
 
-AUTHORIZATION_REQUIRED_MESSAGE = (
-    "Token not available. Please run Test Connectivity first."
-)
+AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 GRAPH_VALUE_FIELD = "value"
 GRAPH_NEXT_LINK_FIELD = "@odata.nextLink"
 PARENT_REFERENCE_FIELD = "parentReference"
@@ -42,13 +40,9 @@ MAX_RESULTS_LIMIT = 200
 MAX_FILENAME_SCAN_REQUESTS = 100
 INVALID_MAX_RESULTS_MESSAGE = "Max Results must be greater than zero"
 SEARCH_DELEGATED_DEFAULT_ENDPOINT = "/me/drive/root/search(q='{search_text}')"
-SEARCH_DELEGATED_FOLDER_ID_ENDPOINT = (
-    "/me/drive/items/{folder_id}/search(q='{search_text}')"
-)
+SEARCH_DELEGATED_FOLDER_ID_ENDPOINT = "/me/drive/items/{folder_id}/search(q='{search_text}')"
 SEARCH_DRIVE_ID_ENDPOINT = "/drives/{drive_id}/root/search(q='{search_text}')"
-SEARCH_DRIVE_FOLDER_ID_ENDPOINT = (
-    "/drives/{drive_id}/items/{folder_id}/search(q='{search_text}')"
-)
+SEARCH_DRIVE_FOLDER_ID_ENDPOINT = "/drives/{drive_id}/items/{folder_id}/search(q='{search_text}')"
 SEARCH_DRIVE_ROOT_CHILDREN_ENDPOINT = "/drives/{drive_id}/root/children"
 SEARCH_DRIVE_FOLDER_CHILDREN_ENDPOINT = "/drives/{drive_id}/items/{folder_id}/children"
 TARGET_USER_DEFAULT_DRIVE_ENDPOINT = "/users/{target_user_id}/drive"
@@ -108,9 +102,7 @@ class ApplicationOutput(ActionOutput):
 
 
 class UserOutput(ActionOutput):
-    displayName: str = OutputField(
-        cef_types=["user name"], example_values=["Test User"]
-    )
+    displayName: str = OutputField(cef_types=["user name"], example_values=["Test User"])
     email: str = OutputField(cef_types=["email"], example_values=["test@test.xyz.com"])
     id: str = OutputField(example_values=["17be00d0-35ed-4881-ab62-d2eb73c2ebe3"])
 
@@ -188,9 +180,7 @@ class SearchFileOutput(PermissiveActionOutput):
     webUrl: str = OutputField(
         column_name="Web URL",
         cef_types=["url"],
-        example_values=[
-            "https://test-my.test.com/personal/test_abc_com/Documents/Test"
-        ],
+        example_values=["https://test-my.test.com/personal/test_abc_com/Documents/Test"],
     )
 
 
@@ -210,9 +200,7 @@ def _encode_search_text(search_text: str) -> str:
 
 
 def _get_max_results(params: SearchFileParams) -> int:
-    max_results = (
-        params.max_results if params.max_results is not None else DEFAULT_MAX_RESULTS
-    )
+    max_results = params.max_results if params.max_results is not None else DEFAULT_MAX_RESULTS
     if max_results <= 0:
         raise ActionFailure(INVALID_MAX_RESULTS_MESSAGE)
     return min(max_results, MAX_RESULTS_LIMIT)
@@ -438,9 +426,7 @@ def _normalize_search_result(
     item["is_folder"] = FOLDER_FIELD in item
 
 
-def search_file(
-    params: SearchFileParams, soar: SOARClient, asset: Asset
-) -> list[SearchFileOutput]:
+def search_file(params: SearchFileParams, soar: SOARClient, asset: Asset) -> list[SearchFileOutput]:
     logging.info("In action handler for: search_file")
     max_results = _get_max_results(params)
     client_credentials_auth = is_client_credentials_auth(asset)
@@ -469,10 +455,7 @@ def search_file(
                     max_results=max_results,
                 )
             except httpx.HTTPStatusError as e:
-                if (
-                    not filename_fallback_enabled
-                    or e.response.status_code != httpx.codes.FORBIDDEN
-                ):
+                if not filename_fallback_enabled or e.response.status_code != httpx.codes.FORBIDDEN:
                     raise
                 logging.warning(
                     "Microsoft Graph denied app-only drive search; using "

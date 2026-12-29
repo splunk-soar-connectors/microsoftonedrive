@@ -17,9 +17,7 @@ from soar_sdk.exceptions import ActionFailure
 from soar_sdk.params import Param
 
 
-TARGET_USER_ID_REQUIRED_MESSAGE = (
-    "Target User ID is required for Client Credentials authentication"
-)
+TARGET_USER_ID_REQUIRED_MESSAGE = "Target User ID is required for Client Credentials authentication"
 
 
 def target_user_id_param() -> Any:

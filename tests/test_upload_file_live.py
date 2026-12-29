@@ -70,9 +70,7 @@ def delete_uploaded_file_if_exists(
         return
 
     target_user_id = live_asset_config["target_user_id"]
-    response = microsoft_graph_client.delete(
-        f"/users/{target_user_id}/drive/items/{file_id}"
-    )
+    response = microsoft_graph_client.delete(f"/users/{target_user_id}/drive/items/{file_id}")
     if response.status_code != httpx.codes.NOT_FOUND:
         response.raise_for_status()
 
@@ -146,9 +144,7 @@ def test_upload_file_live_uploads_vault_file_to_target_user_root(
             uploaded_file_id,
         )
     finally:
-        delete_uploaded_file_if_exists(
-            microsoft_graph_client, live_asset_config, uploaded_file_id
-        )
+        delete_uploaded_file_if_exists(microsoft_graph_client, live_asset_config, uploaded_file_id)
 
 
 @pytest.mark.parametrize(

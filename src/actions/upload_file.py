@@ -35,9 +35,7 @@ from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
 
-AUTHORIZATION_REQUIRED_MESSAGE = (
-    "Token not available. Please run Test Connectivity first."
-)
+AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 UNABLE_TO_RETRIEVE_VAULT_ITEM_MESSAGE = "Unable to retrieve vault item details"
 VAULT_PATH_ABSENT_MESSAGE = "Vault path not accessible for provided Vault ID"
 VAULT_INFO_ABSENT_MESSAGE = "Vault info not accessible for provided Vault ID"
@@ -61,9 +59,7 @@ RETRYABLE_UPLOAD_STATUS_CODES = {
 CREATE_UPLOAD_SESSION_IF_DRIVE_ENDPOINT = (
     "/me/drives/{drive_id}/root:/{file_path}:/createUploadSession"
 )
-CREATE_UPLOAD_SESSION_NO_DRIVE_ENDPOINT = (
-    "/me/drive/root:/{file_path}:/createUploadSession"
-)
+CREATE_UPLOAD_SESSION_NO_DRIVE_ENDPOINT = "/me/drive/root:/{file_path}:/createUploadSession"
 CREATE_UPLOAD_SESSION_CLIENT_CREDENTIALS_DRIVE_ENDPOINT = (
     "/drives/{drive_id}/root:/{file_path}:/createUploadSession"
 )
@@ -90,9 +86,7 @@ class UploadFileParams(Params):
         cef_types=["msonedrive drive id"],
         column_name="Drive ID",
     )
-    vault_id: str = Param(
-        description="Vault ID", primary=True, cef_types=["vault id", "sha1"]
-    )
+    vault_id: str = Param(description="Vault ID", primary=True, cef_types=["vault id", "sha1"])
     file_path: str = Param(
         description="File path with file name", primary=True, cef_types=["file path"]
     )
@@ -101,9 +95,7 @@ class UploadFileParams(Params):
 
 
 class HashesOutput(ActionOutput):
-    quickXorHash: str | None = OutputField(
-        example_values=["AAAAAAAAAAAAAAAAAIwPCgAAAAA="]
-    )
+    quickXorHash: str | None = OutputField(example_values=["AAAAAAAAAAAAAAAAAIwPCgAAAAA="])
 
 
 class FileOutput(ActionOutput):
@@ -114,35 +106,23 @@ class FileOutput(ActionOutput):
 
 class ApplicationOutput(ActionOutput):
     displayName: str | None = OutputField(example_values=["Test_One-drive"])
-    id: str | None = OutputField(
-        example_values=["ba56122c-856c-469f-b6a0-a4335614c502"]
-    )
+    id: str | None = OutputField(example_values=["ba56122c-856c-469f-b6a0-a4335614c502"])
 
 
 class CreatedByUserOutput(ActionOutput):
-    displayName: str | None = OutputField(
-        cef_types=["user name"], example_values=["Test User"]
-    )
+    displayName: str | None = OutputField(cef_types=["user name"], example_values=["Test User"])
     email: str | None = OutputField(
         column_name="Created By",
         cef_types=["email"],
         example_values=["test@test.xyz.com"],
     )
-    id: str | None = OutputField(
-        example_values=["17be76d0-35ed-4881-ab62-d2eb73c2ebe3"]
-    )
+    id: str | None = OutputField(example_values=["17be76d0-35ed-4881-ab62-d2eb73c2ebe3"])
 
 
 class LastModifiedByUserOutput(ActionOutput):
-    displayName: str | None = OutputField(
-        cef_types=["user name"], example_values=["Test User"]
-    )
-    email: str | None = OutputField(
-        cef_types=["email"], example_values=["test@test.xyz.com"]
-    )
-    id: str | None = OutputField(
-        example_values=["17be76d0-35ed-4881-ab62-d2eb73c2ebe3"]
-    )
+    displayName: str | None = OutputField(cef_types=["user name"], example_values=["Test User"])
+    email: str | None = OutputField(cef_types=["email"], example_values=["test@test.xyz.com"])
+    id: str | None = OutputField(example_values=["17be76d0-35ed-4881-ab62-d2eb73c2ebe3"])
 
 
 class CreatedbyOutput(ActionOutput):
@@ -152,9 +132,7 @@ class CreatedbyOutput(ActionOutput):
 
 class FilesysteminfoOutput(ActionOutput):
     createdDateTime: str | None = OutputField(example_values=["2018-09-01T12:22:02Z"])
-    lastModifiedDateTime: str | None = OutputField(
-        example_values=["2018-09-01T12:23:03Z"]
-    )
+    lastModifiedDateTime: str | None = OutputField(example_values=["2018-09-01T12:23:03Z"])
 
 
 class LastmodifiedbyOutput(ActionOutput):
@@ -165,9 +143,7 @@ class LastmodifiedbyOutput(ActionOutput):
 class ParentreferenceOutput(ActionOutput):
     driveId: str | None = OutputField(
         cef_types=["msonedrive drive id"],
-        example_values=[
-            "b!gy8xtu3_CUGGzSNOtUDsfa7hXaCCfLxItT-7xwy5GBi-M3iaikaERJQb3tinpt9q"
-        ],
+        example_values=["b!gy8xtu3_CUGGzSNOtUDsfa7hXaCCfLxItT-7xwy5GBi-M3iaikaERJQb3tinpt9q"],
     )
     drivePath: str | None = OutputField(
         example_values=[
@@ -219,17 +195,13 @@ class UploadFileOutput(ActionOutput):
         example_values=["#oneDrive.item"],
     )
     file: FileOutput | None
-    cTag: str | None = OutputField(
-        example_values=['"c:{2test123-1234-1234-1234-test123test1},2"']
-    )
+    cTag: str | None = OutputField(example_values=['"c:{2test123-1234-1234-1234-test123test1},2"'])
     createdBy: CreatedbyOutput | None
     createdDateTime: str | None = OutputField(
         column_name="Created At",
         example_values=["2018-09-21T12:22:02Z"],
     )
-    eTag: str | None = OutputField(
-        example_values=['"{2test123-1234-1234-1234-test123test1},3"']
-    )
+    eTag: str | None = OutputField(example_values=['"{2test123-1234-1234-1234-test123test1},3"'])
     fileSystemInfo: FilesysteminfoOutput | None
     id: str = OutputField(
         column_name="File ID",
@@ -237,9 +209,7 @@ class UploadFileOutput(ActionOutput):
         example_values=["01TEST123TEST123TEST123U3KTTEST123"],
     )
     lastModifiedBy: LastmodifiedbyOutput | None
-    lastModifiedDateTime: str | None = OutputField(
-        example_values=["2018-09-01T12:23:03Z"]
-    )
+    lastModifiedDateTime: str | None = OutputField(example_values=["2018-09-01T12:23:03Z"])
     name: str = OutputField(column_name="File Name", example_values=["test135 3.txt"])
     parentReference: ParentreferenceOutput | None
     size: float | None = OutputField(
@@ -292,9 +262,7 @@ def _get_delegated_upload_session_endpoint(params: UploadFileParams) -> str:
     return CREATE_UPLOAD_SESSION_NO_DRIVE_ENDPOINT.format(file_path=file_path)
 
 
-def _get_client_credentials_upload_session_endpoint(
-    params: UploadFileParams, asset: Asset
-) -> str:
+def _get_client_credentials_upload_session_endpoint(params: UploadFileParams, asset: Asset) -> str:
     drive_id = params.drive_id or ""
     file_path = params.file_path.strip("/\\")
 
@@ -329,15 +297,11 @@ def _get_upload_session_body(params: UploadFileParams) -> dict[str, dict[str, st
     }
 
 
-def _get_vault_attachment(
-    soar: SOARClient, vault_id: str
-) -> tuple[VaultAttachment, int]:
+def _get_vault_attachment(soar: SOARClient, vault_id: str) -> tuple[VaultAttachment, int]:
     try:
         attachments = soar.vault.get_attachment(vault_id=vault_id)
     except SoarAPIError as e:
-        raise ActionFailure(
-            f"{UNABLE_TO_RETRIEVE_VAULT_ITEM_MESSAGE},{e.message}"
-        ) from e
+        raise ActionFailure(f"{UNABLE_TO_RETRIEVE_VAULT_ITEM_MESSAGE},{e.message}") from e
 
     if not attachments:
         raise ActionFailure(UNABLE_TO_RETRIEVE_VAULT_ITEM_MESSAGE)
@@ -367,9 +331,7 @@ def _normalize_parent_reference(item: dict[str, Any]) -> None:
 
     path_elements = full_path.split(ROOT_PATH_SPLIT)
     if len(path_elements) > 1:
-        parent_reference[PARENT_DRIVE_PATH_FIELD] = (
-            f"{path_elements[0]}{ROOT_PATH_SPLIT}"
-        )
+        parent_reference[PARENT_DRIVE_PATH_FIELD] = f"{path_elements[0]}{ROOT_PATH_SPLIT}"
         parent_reference[PARENT_FOLDER_PATH_FIELD] = path_elements[1].strip("/\\")
     else:
         parent_reference[PARENT_DRIVE_PATH_FIELD] = path_elements[0]
@@ -449,9 +411,7 @@ def _upload_file_chunks(
     raise ActionFailure(UPLOAD_FILE_FAILED_MESSAGE)
 
 
-def upload_file(
-    params: UploadFileParams, soar: SOARClient, asset: Asset
-) -> UploadFileOutput:
+def upload_file(params: UploadFileParams, soar: SOARClient, asset: Asset) -> UploadFileOutput:
     logging.info("In action handler for: upload_file")
     endpoint = _get_upload_session_endpoint(params, asset)
     logging.info(f"Using Microsoft Graph upload session endpoint: {endpoint}")

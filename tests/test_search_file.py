@@ -99,16 +99,11 @@ def test_get_search_endpoint_requires_target_user_for_client_credentials() -> No
 @pytest.mark.parametrize("max_results", [0, -1])
 def test_search_file_rejects_invalid_max_results(max_results: int) -> None:
     with pytest.raises(ActionFailure, match="Max Results must be greater than zero"):
-        _get_max_results(
-            SearchFileParams(search_text="Quarterly", max_results=max_results)
-        )
+        _get_max_results(SearchFileParams(search_text="Quarterly", max_results=max_results))
 
 
 def test_search_file_caps_max_results() -> None:
-    assert (
-        _get_max_results(SearchFileParams(search_text="Quarterly", max_results=500))
-        == 200
-    )
+    assert _get_max_results(SearchFileParams(search_text="Quarterly", max_results=500)) == 200
 
 
 def test_filename_fallback_defaults_to_disabled() -> None:
@@ -125,9 +120,7 @@ def test_filename_fallback_defaults_to_disabled() -> None:
 
 def test_search_file_exposes_optional_filename_fallback() -> None:
     action = app.actions_manager.get_action("search_file")
-    fallback_schema = action.meta.parameters._to_json_schema()[
-        "fallback_to_filename_scan"
-    ]
+    fallback_schema = action.meta.parameters._to_json_schema()["fallback_to_filename_scan"]
 
     assert fallback_schema["required"] is False
     assert fallback_schema["default"] is False
@@ -151,10 +144,7 @@ def test_filename_fallback_requires_explicit_client_credentials_opt_in(
         fallback_to_filename_scan=fallback_to_filename_scan,
     )
 
-    assert (
-        _is_filename_fallback_enabled(params, _asset(auth_method=auth_method))
-        is expected
-    )
+    assert _is_filename_fallback_enabled(params, _asset(auth_method=auth_method)) is expected
 
 
 def test_filename_scan_stops_when_request_budget_is_exhausted() -> None:

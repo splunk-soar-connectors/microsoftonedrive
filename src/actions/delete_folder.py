@@ -24,18 +24,14 @@ from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
 
-AUTHORIZATION_REQUIRED_MESSAGE = (
-    "Token not available. Please run Test Connectivity first."
-)
+AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 DELETE_FOLDER_SUCCESS_MESSAGE = "The folder is deleted successfully"
 MANDATORY_FOLDER_ID_OR_PATH_MESSAGE = "Either Folder ID or Folder Path is mandatory"
 DELETE_FOLDER_DRIVE_FOLDER_ID_ENDPOINT = "/me/drives/{drive_id}/items/{folder_id}"
 DELETE_FOLDER_DRIVE_FOLDER_PATH_ENDPOINT = "/me/drives/{drive_id}/root:/{folder_path}"
 DELETE_FOLDER_FOLDER_ID_ENDPOINT = "/me/drive/items/{folder_id}"
 DELETE_FOLDER_FOLDER_PATH_ENDPOINT = "/me/drive/root:/{folder_path}"
-DELETE_FOLDER_CLIENT_CREDENTIALS_DRIVE_FOLDER_ID_ENDPOINT = (
-    "/drives/{drive_id}/items/{folder_id}"
-)
+DELETE_FOLDER_CLIENT_CREDENTIALS_DRIVE_FOLDER_ID_ENDPOINT = "/drives/{drive_id}/items/{folder_id}"
 DELETE_FOLDER_CLIENT_CREDENTIALS_DRIVE_FOLDER_PATH_ENDPOINT = (
     "/drives/{drive_id}/root:/{folder_path}"
 )
@@ -97,9 +93,7 @@ def _get_delegated_delete_folder_endpoint(params: DeleteFolderParams) -> str:
     return DELETE_FOLDER_FOLDER_PATH_ENDPOINT.format(folder_path=folder_path)
 
 
-def _get_client_credentials_delete_folder_endpoint(
-    params: DeleteFolderParams, asset: Asset
-) -> str:
+def _get_client_credentials_delete_folder_endpoint(params: DeleteFolderParams, asset: Asset) -> str:
     drive_id = params.drive_id or ""
     folder_id = params.folder_id or ""
     folder_path = (params.folder_path or "").strip("/\\")
@@ -140,9 +134,7 @@ def _get_delete_folder_endpoint(params: DeleteFolderParams, asset: Asset) -> str
     return _get_delegated_delete_folder_endpoint(params)
 
 
-def delete_folder(
-    params: DeleteFolderParams, soar: SOARClient, asset: Asset
-) -> DeleteFolderOutput:
+def delete_folder(params: DeleteFolderParams, soar: SOARClient, asset: Asset) -> DeleteFolderOutput:
     logging.info("In action handler for: delete_folder")
     endpoint = _get_delete_folder_endpoint(params, asset)
     logging.info(f"Using Microsoft Graph delete folder endpoint: {endpoint}")

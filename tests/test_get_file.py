@@ -84,9 +84,7 @@ def test_get_file_content_endpoint_requires_file_id_or_path() -> None:
         _get_file_content_endpoint(GetFileParams(), _asset())
 
 
-def test_get_file_content_endpoint_requires_target_user_for_client_credentials() -> (
-    None
-):
+def test_get_file_content_endpoint_requires_target_user_for_client_credentials() -> None:
     params = GetFileParams(file_id="file-id")
     asset = _asset(auth_method=AUTH_METHOD_CLIENT_CREDENTIALS, target_user_id="")
 

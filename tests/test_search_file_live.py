@@ -136,9 +136,7 @@ def test_search_file_live_finds_file_by_supported_scope(
             )
 
             assert result.get_status() is True, result.get_message()
-            matching_items = [
-                item for item in result.get_data() if item.get("id") == file_id
-            ]
+            matching_items = [item for item in result.get_data() if item.get("id") == file_id]
             assert len(matching_items) == 1
             assert matching_items[0]["name"] == file_name
             assert matching_items[0]["drive_id"] == drive_id

@@ -64,9 +64,7 @@ def test_resolve_target_user_id_uses_action_then_asset_precedence(
     asset_target_user_id: str | None,
     expected: str,
 ) -> None:
-    assert (
-        resolve_target_user_id(action_target_user_id, asset_target_user_id) == expected
-    )
+    assert resolve_target_user_id(action_target_user_id, asset_target_user_id) == expected
 
 
 @pytest.mark.parametrize(
@@ -177,10 +175,7 @@ def test_create_folder_drive_scope_does_not_require_target_user(
     params: CreateFolderParams,
     expected_endpoint: str,
 ) -> None:
-    assert (
-        _get_create_folder_endpoint(params, _asset(target_user_id=None))
-        == expected_endpoint
-    )
+    assert _get_create_folder_endpoint(params, _asset(target_user_id=None)) == expected_endpoint
 
 
 def test_create_folder_user_scope_requires_target_user() -> None:
@@ -328,9 +323,7 @@ def test_delegated_actions_ignore_target_user_override(
 def test_user_routed_actions_expose_optional_target_user_id(action_name: str) -> None:
     action = app.actions_manager.get_action(action_name)
     target_user_schema = action.meta.parameters._to_json_schema()["target_user_id"]
-    target_user_metadata = action.meta.parameters.model_fields[
-        "target_user_id"
-    ].json_schema_extra
+    target_user_metadata = action.meta.parameters.model_fields["target_user_id"].json_schema_extra
 
     assert target_user_schema["required"] is False
     assert "overrides the asset Target User ID" in target_user_schema["description"]

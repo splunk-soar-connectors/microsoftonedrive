@@ -35,9 +35,7 @@ from .consts import (
 AUTHORIZE_WAIT_TIME = 15
 AUTHORIZATION_POLL_ATTEMPTS = 35
 AUTHORIZATION_POLL_INTERVAL = 3
-TARGET_USER_ID_REQUIRED_MESSAGE = (
-    "Target User ID is required for Client Credentials authentication"
-)
+TARGET_USER_ID_REQUIRED_MESSAGE = "Target User ID is required for Client Credentials authentication"
 
 
 def run_test_connectivity(

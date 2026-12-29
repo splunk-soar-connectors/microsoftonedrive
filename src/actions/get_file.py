@@ -35,9 +35,7 @@ FILE_NOT_FOUND_MESSAGE = "The requested file does not exist on OneDrive"
 ERROR_READING_DOWNLOADED_FILE_MESSAGE = "Reading downloaded file data failed"
 ADD_FILE_TO_VAULT_ERROR_MESSAGE = "Could not add file to vault"
 MANDATORY_FILE_ID_OR_PATH_MESSAGE = "Either File ID or File Path is mandatory"
-AUTHORIZATION_REQUIRED_MESSAGE = (
-    "Token not available. Please run Test Connectivity first."
-)
+AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 VAULT_ATTACHMENT_LOOKUP_ERROR = "Could not retrieve attachment information"
 GET_FILE_DELEGATED_DRIVE_FILE_ID_ENDPOINT = "/me/drives/{drive_id}/items/{file_id}"
 GET_FILE_DELEGATED_DRIVE_FILE_PATH_ENDPOINT = "/me/drives/{drive_id}/root:/{file_path}"
@@ -45,22 +43,12 @@ GET_FILE_DELEGATED_FILE_ID_ENDPOINT = "/me/drive/items/{file_id}"
 GET_FILE_DELEGATED_FILE_PATH_ENDPOINT = "/me/drive/root:/{file_path}"
 GET_FILE_DELEGATED_FILE_ID_CONTENT_ENDPOINT = "/me/drive/items/{file_id}/content"
 GET_FILE_DELEGATED_FILE_PATH_CONTENT_ENDPOINT = "/me/drive/root:/{file_path}:/content"
-GET_FILE_CLIENT_CREDENTIALS_DRIVE_FILE_ID_ENDPOINT = (
-    "/drives/{drive_id}/items/{file_id}"
-)
-GET_FILE_CLIENT_CREDENTIALS_DRIVE_FILE_PATH_ENDPOINT = (
-    "/drives/{drive_id}/root:/{file_path}"
-)
-GET_FILE_CLIENT_CREDENTIALS_FILE_ID_ENDPOINT = (
-    "/users/{target_user_id}/drive/items/{file_id}"
-)
-GET_FILE_CLIENT_CREDENTIALS_FILE_PATH_ENDPOINT = (
-    "/users/{target_user_id}/drive/root:/{file_path}"
-)
+GET_FILE_CLIENT_CREDENTIALS_DRIVE_FILE_ID_ENDPOINT = "/drives/{drive_id}/items/{file_id}"
+GET_FILE_CLIENT_CREDENTIALS_DRIVE_FILE_PATH_ENDPOINT = "/drives/{drive_id}/root:/{file_path}"
+GET_FILE_CLIENT_CREDENTIALS_FILE_ID_ENDPOINT = "/users/{target_user_id}/drive/items/{file_id}"
+GET_FILE_CLIENT_CREDENTIALS_FILE_PATH_ENDPOINT = "/users/{target_user_id}/drive/root:/{file_path}"
 GET_FILE_DRIVE_FILE_ID_CONTENT_ENDPOINT = "/drives/{drive_id}/items/{file_id}/content"
-GET_FILE_DRIVE_FILE_PATH_CONTENT_ENDPOINT = (
-    "/drives/{drive_id}/root:/{file_path}:/content"
-)
+GET_FILE_DRIVE_FILE_PATH_CONTENT_ENDPOINT = "/drives/{drive_id}/root:/{file_path}:/content"
 GET_FILE_CLIENT_CREDENTIALS_FILE_ID_CONTENT_ENDPOINT = (
     "/users/{target_user_id}/drive/items/{file_id}/content"
 )
@@ -258,9 +246,7 @@ def _get_delegated_file_content_endpoint(params: GetFileParams) -> str:
     return GET_FILE_DELEGATED_FILE_PATH_CONTENT_ENDPOINT.format(file_path=file_path)
 
 
-def _get_client_credentials_file_content_endpoint(
-    params: GetFileParams, asset: Asset
-) -> str:
+def _get_client_credentials_file_content_endpoint(params: GetFileParams, asset: Asset) -> str:
     file_id = params.file_id or ""
     drive_id = params.drive_id or ""
     file_path = (params.file_path or "").strip("/\\")
@@ -316,10 +302,7 @@ def _get_existing_vault_id(
         attachments = soar.vault.get_attachment(container_id=container_id)
     except SoarAPIError as e:
         if e.message == VAULT_ATTACHMENT_LOOKUP_ERROR:
-            logging.info(
-                "Could not retrieve existing vault attachments; "
-                "skipping duplicate check"
-            )
+            logging.info("Could not retrieve existing vault attachments; skipping duplicate check")
             return None
         raise
 
@@ -328,8 +311,7 @@ def _get_existing_vault_id(
     for attachment in attachments:
         if attachment.name == file_name and attachment.size == file_size:
             logging.info(
-                f"Found existing vault attachment for file_name={file_name} "
-                f"size={file_size}"
+                f"Found existing vault attachment for file_name={file_name} size={file_size}"
             )
             return attachment.vault_id
     logging.info("No matching vault attachment found")
@@ -354,9 +336,7 @@ def _download_file_to_tmp(download_url: str, temp_dir: Path | None) -> tuple[Pat
             temp_path = Path(temp_file.name)
             file_size = 0
 
-            with httpx.stream(
-                "GET", download_url, timeout=DOWNLOAD_TIMEOUT_SECONDS
-            ) as response:
+            with httpx.stream("GET", download_url, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response:
                 response.raise_for_status()
                 for chunk in response.iter_bytes(chunk_size=DOWNLOAD_CHUNK_SIZE):
                     if not chunk:

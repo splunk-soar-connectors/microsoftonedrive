@@ -26,9 +26,7 @@ from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
 
-AUTHORIZATION_REQUIRED_MESSAGE = (
-    "Token not available. Please run Test Connectivity first."
-)
+AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 GRAPH_VALUE_FIELD = "value"
 GRAPH_NEXT_LINK_FIELD = "@odata.nextLink"
 LIST_DRIVES_ENDPOINT = "/me/drives"
@@ -98,9 +96,7 @@ class ListDriveOutput(ActionOutput):
     id: str = OutputField(
         column_name="Drive ID",
         cef_types=["msonedrive drive id"],
-        example_values=[
-            "b!test123_TESTzTEST123faTEST123LTEST-7TEST123-MTEST123RJQb3TEST123"
-        ],
+        example_values=["b!test123_TESTzTEST123faTEST123LTEST-7TEST123-MTEST123RJQb3TEST123"],
     )
     owner: OwnerOutput | None
     lastModifiedDateTime: str = OutputField(
@@ -161,9 +157,7 @@ def _get_list_drives_endpoint(params: ListDriveParams, asset: Asset) -> str:
     return LIST_DRIVES_ENDPOINT
 
 
-def list_drive(
-    params: ListDriveParams, soar: SOARClient, asset: Asset
-) -> list[ListDriveOutput]:
+def list_drive(params: ListDriveParams, soar: SOARClient, asset: Asset) -> list[ListDriveOutput]:
     logging.info("In action handler for: list_drive")
 
     try:

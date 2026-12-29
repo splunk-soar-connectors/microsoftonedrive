@@ -57,9 +57,7 @@ def delete_graph_folder_if_exists(
         return
 
     target_user_id = live_asset_config["target_user_id"]
-    response = microsoft_graph_client.delete(
-        f"/users/{target_user_id}/drive/items/{folder_id}"
-    )
+    response = microsoft_graph_client.delete(f"/users/{target_user_id}/drive/items/{folder_id}")
     if response.status_code != httpx.codes.NOT_FOUND:
         response.raise_for_status()
 
@@ -70,9 +68,7 @@ def assert_graph_folder_absent(
     folder_id: str,
 ) -> None:
     target_user_id = live_asset_config["target_user_id"]
-    response = microsoft_graph_client.get(
-        f"/users/{target_user_id}/drive/items/{folder_id}"
-    )
+    response = microsoft_graph_client.get(f"/users/{target_user_id}/drive/items/{folder_id}")
     assert response.status_code == httpx.codes.NOT_FOUND, response.text
 
 
@@ -148,9 +144,7 @@ def test_delete_folder_live_deletes_folder_by_supported_identifier(
         assert_graph_folder_absent(microsoft_graph_client, live_asset_config, folder_id)
         folder_id = None
     finally:
-        delete_graph_folder_if_exists(
-            microsoft_graph_client, live_asset_config, folder_id
-        )
+        delete_graph_folder_if_exists(microsoft_graph_client, live_asset_config, folder_id)
 
 
 @pytest.mark.parametrize(
@@ -194,8 +188,6 @@ def test_delete_folder_live_fails_for_invalid_inputs(
     build_soar_action_input: Callable[..., dict[str, Any]],
     parameters: dict[str, str],
 ) -> None:
-    result = run_delete_folder_action(
-        connector_app, build_soar_action_input, parameters
-    )
+    result = run_delete_folder_action(connector_app, build_soar_action_input, parameters)
 
     assert result.get_status() is False

@@ -24,26 +24,16 @@ from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
 
-AUTHORIZATION_REQUIRED_MESSAGE = (
-    "Token not available. Please run Test Connectivity first."
-)
+AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 DELETE_FILE_SUCCESS_MESSAGE = "File was deleted successfully"
 MANDATORY_FILE_ID_OR_PATH_MESSAGE = "Either File ID or File Path is mandatory"
 DELETE_FILE_DELEGATED_DRIVE_FILE_ID_ENDPOINT = "/me/drives/{drive_id}/items/{file_id}"
-DELETE_FILE_DELEGATED_DRIVE_FILE_PATH_ENDPOINT = (
-    "/me/drives/{drive_id}/root:/{file_path}"
-)
+DELETE_FILE_DELEGATED_DRIVE_FILE_PATH_ENDPOINT = "/me/drives/{drive_id}/root:/{file_path}"
 DELETE_FILE_DELEGATED_FILE_ID_ENDPOINT = "/me/drive/items/{file_id}"
 DELETE_FILE_DELEGATED_FILE_PATH_ENDPOINT = "/me/drive/root:/{file_path}"
-DELETE_FILE_CLIENT_CREDENTIALS_DRIVE_FILE_ID_ENDPOINT = (
-    "/drives/{drive_id}/items/{file_id}"
-)
-DELETE_FILE_CLIENT_CREDENTIALS_DRIVE_FILE_PATH_ENDPOINT = (
-    "/drives/{drive_id}/root:/{file_path}"
-)
-DELETE_FILE_CLIENT_CREDENTIALS_FILE_ID_ENDPOINT = (
-    "/users/{target_user_id}/drive/items/{file_id}"
-)
+DELETE_FILE_CLIENT_CREDENTIALS_DRIVE_FILE_ID_ENDPOINT = "/drives/{drive_id}/items/{file_id}"
+DELETE_FILE_CLIENT_CREDENTIALS_DRIVE_FILE_PATH_ENDPOINT = "/drives/{drive_id}/root:/{file_path}"
+DELETE_FILE_CLIENT_CREDENTIALS_FILE_ID_ENDPOINT = "/users/{target_user_id}/drive/items/{file_id}"
 DELETE_FILE_CLIENT_CREDENTIALS_FILE_PATH_ENDPOINT = (
     "/users/{target_user_id}/drive/root:/{file_path}"
 )
@@ -99,9 +89,7 @@ def _get_delegated_delete_file_endpoint(params: DeleteFileParams) -> str:
     return DELETE_FILE_DELEGATED_FILE_PATH_ENDPOINT.format(file_path=file_path)
 
 
-def _get_client_credentials_delete_file_endpoint(
-    params: DeleteFileParams, asset: Asset
-) -> str:
+def _get_client_credentials_delete_file_endpoint(params: DeleteFileParams, asset: Asset) -> str:
     drive_id = params.drive_id or ""
     file_id = params.file_id or ""
     file_path = (params.file_path or "").strip("/\\")
@@ -142,9 +130,7 @@ def _get_delete_file_endpoint(params: DeleteFileParams, asset: Asset) -> str:
     return _get_delegated_delete_file_endpoint(params)
 
 
-def delete_file(
-    params: DeleteFileParams, soar: SOARClient, asset: Asset
-) -> DeleteFileOutput:
+def delete_file(params: DeleteFileParams, soar: SOARClient, asset: Asset) -> DeleteFileOutput:
     logging.info("In action handler for: delete_file")
     endpoint = _get_delete_file_endpoint(params, asset)
     logging.info(f"Using Microsoft Graph delete file endpoint: {endpoint}")

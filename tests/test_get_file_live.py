@@ -48,9 +48,7 @@ def delete_graph_file_if_exists(
         return
 
     target_user_id = live_asset_config["target_user_id"]
-    response = microsoft_graph_client.delete(
-        f"/users/{target_user_id}/drive/items/{file_id}"
-    )
+    response = microsoft_graph_client.delete(f"/users/{target_user_id}/drive/items/{file_id}")
     if response.status_code != httpx.codes.NOT_FOUND:
         response.raise_for_status()
 

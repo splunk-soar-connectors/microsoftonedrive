@@ -31,9 +31,7 @@ from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
 
-AUTHORIZATION_REQUIRED_MESSAGE = (
-    "Token not available. Please run Test Connectivity first."
-)
+AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 CREATE_FOLDER_SUCCESS_MESSAGE = "The folder: {folder_name} is created successfully"
 GRAPH_CONFLICT_BEHAVIOR_FIELD = "@microsoft.graph.conflictBehavior"
 GRAPH_RENAME_VALUE = "rename"
@@ -47,14 +45,10 @@ ROOT_PATH_SPLIT = "root:/"
 LIST_ITEMS_DEFAULT_ENDPOINT = "/me/drive/root/children"
 LIST_ITEMS_DRIVE_ID_ENDPOINT = "/me/drives/{drive_id}/root/children"
 LIST_ITEMS_DRIVE_FOLDER_ID_ENDPOINT = "/me/drives/{drive_id}/items/{folder_id}/children"
-LIST_ITEMS_DRIVE_FOLDER_PATH_ENDPOINT = (
-    "/me/drives/{drive_id}/root:/{folder_path}:/children"
-)
+LIST_ITEMS_DRIVE_FOLDER_PATH_ENDPOINT = "/me/drives/{drive_id}/root:/{folder_path}:/children"
 LIST_ITEMS_FOLDER_ID_ENDPOINT = "/me/drive/items/{folder_id}/children"
 LIST_ITEMS_FOLDER_PATH_ENDPOINT = "/me/drive/root:/{folder_path}:/children"
-LIST_ITEMS_CLIENT_CREDENTIALS_DEFAULT_ENDPOINT = (
-    "/users/{target_user_id}/drive/root/children"
-)
+LIST_ITEMS_CLIENT_CREDENTIALS_DEFAULT_ENDPOINT = "/users/{target_user_id}/drive/root/children"
 LIST_ITEMS_CLIENT_CREDENTIALS_DRIVE_ID_ENDPOINT = "/drives/{drive_id}/root/children"
 LIST_ITEMS_CLIENT_CREDENTIALS_DRIVE_FOLDER_ID_ENDPOINT = (
     "/drives/{drive_id}/items/{folder_id}/children"
@@ -91,35 +85,23 @@ class CreateFolderParams(Params):
 
 class ApplicationOutput(ActionOutput):
     displayName: str | None = OutputField(example_values=["Test_One-drive"])
-    id: str | None = OutputField(
-        example_values=["ba56002c-856c-469f-b6a0-a4335614c502"]
-    )
+    id: str | None = OutputField(example_values=["ba56002c-856c-469f-b6a0-a4335614c502"])
 
 
 class CreatedByUserOutput(ActionOutput):
-    displayName: str | None = OutputField(
-        cef_types=["user name"], example_values=["Test User"]
-    )
+    displayName: str | None = OutputField(cef_types=["user name"], example_values=["Test User"])
     email: str | None = OutputField(
         column_name="Created By",
         cef_types=["email"],
         example_values=["test@test.xyz.com"],
     )
-    id: str | None = OutputField(
-        example_values=["17be00d0-35ed-4881-ab62-d2eb73c2ebe3"]
-    )
+    id: str | None = OutputField(example_values=["17be00d0-35ed-4881-ab62-d2eb73c2ebe3"])
 
 
 class LastModifiedByUserOutput(ActionOutput):
-    displayName: str | None = OutputField(
-        cef_types=["user name"], example_values=["Test User"]
-    )
-    email: str | None = OutputField(
-        cef_types=["email"], example_values=["test@test.xyz.com"]
-    )
-    id: str | None = OutputField(
-        example_values=["17be00d0-35ed-4881-ab62-d2eb73c2ebe3"]
-    )
+    displayName: str | None = OutputField(cef_types=["user name"], example_values=["Test User"])
+    email: str | None = OutputField(cef_types=["email"], example_values=["test@test.xyz.com"])
+    id: str | None = OutputField(example_values=["17be00d0-35ed-4881-ab62-d2eb73c2ebe3"])
 
 
 class CreatedbyOutput(ActionOutput):
@@ -129,9 +111,7 @@ class CreatedbyOutput(ActionOutput):
 
 class FilesysteminfoOutput(ActionOutput):
     createdDateTime: str | None = OutputField(example_values=["2018-09-01T08:49:18Z"])
-    lastModifiedDateTime: str | None = OutputField(
-        example_values=["2018-09-01T08:49:18Z"]
-    )
+    lastModifiedDateTime: str | None = OutputField(example_values=["2018-09-01T08:49:18Z"])
 
 
 class FolderOutput(ActionOutput):
@@ -147,9 +127,7 @@ class ParentreferenceOutput(ActionOutput):
     driveId: str | None = OutputField(
         column_name="Drive ID",
         cef_types=["msonedrive drive id"],
-        example_values=[
-            "b!gy8txu3_CUGGzSNOtUDsfa7hXaCCfLxItT-7xwy5GBi-M3iaikaERJQb3tinpt9q"
-        ],
+        example_values=["b!gy8txu3_CUGGzSNOtUDsfa7hXaCCfLxItT-7xwy5GBi-M3iaikaERJQb3tinpt9q"],
     )
     drivePath: str | None = OutputField(
         example_values=[
@@ -183,9 +161,7 @@ class CreateFolderOutput(ActionOutput):
     webUrl: str | None = OutputField(
         column_name="Folder Web URL",
         cef_types=["url"],
-        example_values=[
-            "https://test-my.test.com/personal/test_xyz_com/Documents/Test/Test_1%201"
-        ],
+        example_values=["https://test-my.test.com/personal/test_xyz_com/Documents/Test/Test_1%201"],
     )
     size: float | None = OutputField(
         column_name="Size (Bytes)", cef_types=["file size"], example_values=[0]
@@ -202,18 +178,12 @@ class CreateFolderOutput(ActionOutput):
             "https://abc.test.com/v1.0/$metadata#users(01TEST123TEST123TEST123U3KTTEST123)/drive/items(01TEST123TEST123TEST123U3KTTEST123)/children/$entity"
         ],
     )
-    cTag: str | None = OutputField(
-        example_values=['"c:{2test123-1234-1234-1234-test123test1},0"']
-    )
-    eTag: str | None = OutputField(
-        example_values=['"{2test123-1234-1234-1234-test123test1},1"']
-    )
+    cTag: str | None = OutputField(example_values=['"c:{2test123-1234-1234-1234-test123test1},0"'])
+    eTag: str | None = OutputField(example_values=['"{2test123-1234-1234-1234-test123test1},1"'])
     fileSystemInfo: FilesysteminfoOutput | None
     folder: FolderOutput
     lastModifiedBy: LastmodifiedbyOutput | None
-    lastModifiedDateTime: str | None = OutputField(
-        example_values=["2018-09-01T08:49:18Z"]
-    )
+    lastModifiedDateTime: str | None = OutputField(example_values=["2018-09-01T08:49:18Z"])
 
     @classmethod
     def _to_json_schema(
@@ -265,9 +235,7 @@ def _get_delegated_create_folder_endpoint(params: CreateFolderParams) -> str:
     return LIST_ITEMS_DEFAULT_ENDPOINT
 
 
-def _get_client_credentials_create_folder_endpoint(
-    params: CreateFolderParams, asset: Asset
-) -> str:
+def _get_client_credentials_create_folder_endpoint(params: CreateFolderParams, asset: Asset) -> str:
     drive_id = params.drive_id or ""
     folder_id = params.folder_id or ""
     folder_path = (params.folder_path or "").strip("/\\")
@@ -299,9 +267,7 @@ def _get_client_credentials_create_folder_endpoint(
             target_user_id=target_user_id,
             folder_path=folder_path,
         )
-    return LIST_ITEMS_CLIENT_CREDENTIALS_DEFAULT_ENDPOINT.format(
-        target_user_id=target_user_id
-    )
+    return LIST_ITEMS_CLIENT_CREDENTIALS_DEFAULT_ENDPOINT.format(target_user_id=target_user_id)
 
 
 def _get_create_folder_endpoint(params: CreateFolderParams, asset: Asset) -> str:
@@ -322,9 +288,7 @@ def _normalize_parent_reference(item: dict[str, Any]) -> None:
 
     path_elements = full_path.split(ROOT_PATH_SPLIT)
     if len(path_elements) > 1:
-        parent_reference[PARENT_DRIVE_PATH_FIELD] = (
-            f"{path_elements[0]}{ROOT_PATH_SPLIT}"
-        )
+        parent_reference[PARENT_DRIVE_PATH_FIELD] = f"{path_elements[0]}{ROOT_PATH_SPLIT}"
         parent_reference[PARENT_FOLDER_PATH_FIELD] = path_elements[1].strip("/\\")
     else:
         parent_reference[PARENT_DRIVE_PATH_FIELD] = path_elements[0]
@@ -351,9 +315,7 @@ def _get_created_folder_name(response: dict[str, Any], fallback_name: str) -> st
     return fallback_name
 
 
-def create_folder(
-    params: CreateFolderParams, soar: SOARClient, asset: Asset
-) -> CreateFolderOutput:
+def create_folder(params: CreateFolderParams, soar: SOARClient, asset: Asset) -> CreateFolderOutput:
     logging.info("In action handler for: create_folder")
     endpoint = _get_create_folder_endpoint(params, asset)
     logging.info(f"Using Microsoft Graph create folder endpoint: {endpoint}")
@@ -368,7 +330,5 @@ def create_folder(
 
     _normalize_parent_reference(response_json)
     created_folder_name = _get_created_folder_name(response_json, params.folder_name)
-    soar.set_message(
-        CREATE_FOLDER_SUCCESS_MESSAGE.format(folder_name=created_folder_name)
-    )
+    soar.set_message(CREATE_FOLDER_SUCCESS_MESSAGE.format(folder_name=created_folder_name))
     return CreateFolderOutput(**response_json)
