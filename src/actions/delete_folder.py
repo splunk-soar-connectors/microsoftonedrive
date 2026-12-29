@@ -23,7 +23,6 @@ from ..auth import is_client_credentials_auth
 from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
-
 AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 DELETE_FOLDER_SUCCESS_MESSAGE = "The folder is deleted successfully"
 MANDATORY_FOLDER_ID_OR_PATH_MESSAGE = "Either Folder ID or Folder Path is mandatory"

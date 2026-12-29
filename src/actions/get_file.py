@@ -28,7 +28,6 @@ from ..auth import is_client_credentials_auth
 from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
-
 DOWNLOAD_URL_FIELD = "@microsoft.graph.downloadUrl"
 FILE_HAS_NO_CONTENT_MESSAGE = "File has no content"
 FILE_NOT_FOUND_MESSAGE = "The requested file does not exist on OneDrive"

@@ -14,7 +14,6 @@
 from soar_sdk.app import App
 from soar_sdk.webhooks.models import WebhookRequest, WebhookResponse
 
-
 HEALTH_ROUTE = "health"
 
 

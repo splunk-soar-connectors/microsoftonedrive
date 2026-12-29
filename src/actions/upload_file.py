@@ -11,9 +11,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import time
 from collections.abc import Iterator
 from pathlib import Path
-import time
 from typing import Any, BinaryIO
 
 import httpx
@@ -33,7 +33,6 @@ from ..asset import Asset
 from ..auth import is_client_credentials_auth
 from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
-
 
 AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 UNABLE_TO_RETRIEVE_VAULT_ITEM_MESSAGE = "Unable to retrieve vault item details"

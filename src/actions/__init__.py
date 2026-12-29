@@ -13,6 +13,7 @@
 # limitations under the License.
 from soar_sdk.app import App
 
+from ..views.list_items import display_view as display_list_items_view
 from .create_folder import create_folder
 from .delete_file import delete_file
 from .delete_folder import delete_folder
@@ -22,7 +23,6 @@ from .list_items import ListItemsSummary, list_items
 from .make_request import make_request
 from .search_file import SearchFileSummary, search_file
 from .upload_file import upload_file
-from ..views.list_items import display_view as display_list_items_view
 
 
 def register_actions(app: App) -> App:

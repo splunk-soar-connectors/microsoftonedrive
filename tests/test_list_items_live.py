@@ -22,7 +22,6 @@ from soar_sdk.app import App
 
 from src.consts import AUTH_METHOD_CLIENT_CREDENTIALS
 
-
 INVALID_UNICODE_VALUE = "⛰⛱⛲⛳⛵"
 INVALID_PATH_VALUE = "invalid|path"
 SCRIPT_LIKE_VALUE = "phantom.debug('on_start() called')"

@@ -25,7 +25,6 @@ from ..auth import is_client_credentials_auth
 from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
-
 AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 GRAPH_VALUE_FIELD = "value"
 GRAPH_NEXT_LINK_FIELD = "@odata.nextLink"

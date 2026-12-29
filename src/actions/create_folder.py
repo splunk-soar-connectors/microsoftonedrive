@@ -30,7 +30,6 @@ from ..auth import is_client_credentials_auth
 from ..graph import get_graph_client
 from ..target_user import resolve_target_user_id, target_user_id_param
 
-
 AUTHORIZATION_REQUIRED_MESSAGE = "Token not available. Please run Test Connectivity first."
 CREATE_FOLDER_SUCCESS_MESSAGE = "The folder: {folder_name} is created successfully"
 GRAPH_CONFLICT_BEHAVIOR_FIELD = "@microsoft.graph.conflictBehavior"

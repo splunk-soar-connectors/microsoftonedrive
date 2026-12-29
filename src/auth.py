@@ -16,7 +16,6 @@ from soar_sdk.auth import AuthorizationCodeFlow, ClientCredentialsFlow
 from .asset import Asset
 from .consts import AUTH_METHOD_CLIENT_CREDENTIALS
 
-
 MICROSOFT_LOGIN_BASE_URL = "https://login.microsoftonline.com"
 MICROSOFT_GRAPH_SCOPE = "files.readwrite.all"
 MICROSOFT_GRAPH_APPLICATION_SCOPE = "https://graph.microsoft.com/.default"

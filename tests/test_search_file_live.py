@@ -21,7 +21,6 @@ from soar_sdk.app import App
 
 from src.consts import AUTH_METHOD_CLIENT_CREDENTIALS
 
-
 SEARCH_FILE_CONTENT = b"search file live test\n"
 
 

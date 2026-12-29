@@ -14,7 +14,6 @@
 import os
 from pathlib import Path
 
-
 SDKFIED_ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = SDKFIED_ROOT / ".env"
 
